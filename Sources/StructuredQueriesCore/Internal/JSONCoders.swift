@@ -12,7 +12,7 @@ package let jsonEncoder: JSONEncoder = {
   var encoder = JSONEncoder()
   encoder.dateEncodingStrategy = .custom { date, encoder in
     var container = encoder.singleValueContainer()
-    try container.encode(date.iso8601String)
+    try container.encode(date.jsonTimestamp)
   }
   encoder.outputFormatting = [.sortedKeys]
   return encoder
