@@ -143,9 +143,7 @@ extension SnapshotTests {
         INSERT INTO "posts"
         ("id", "notes", "optionalTags")
         VALUES
-        (NULL, jsonb('[
-          "Hello"
-        ]'), NULL)
+        (NULL, jsonb('["Hello"]'), NULL)
         RETURNING "id", json("notes"), json("optionalTags")
         """
       } results: {
@@ -221,10 +219,7 @@ extension SnapshotTests {
         """
         SELECT "posts"."id"
         FROM "posts"
-        WHERE (("posts"."notes") = (jsonb('[
-          "First post",
-          "An update"
-        ]')))
+        WHERE (("posts"."notes") = (jsonb('["First post","An update"]')))
         """
       } results: {
         """
@@ -244,9 +239,7 @@ extension SnapshotTests {
       ) {
         """
         UPDATE "posts"
-        SET "notes" = jsonb('[
-          "Edited"
-        ]')
+        SET "notes" = jsonb('["Edited"]')
         RETURNING json("notes")
         """
       } results: {
@@ -752,10 +745,7 @@ extension SnapshotTests {
         ) {
           """
           UPDATE "profiles"
-          SET "author" = jsonb_set("profiles"."author", '$."name"', 'Blob, Esq.', '$."is_verified"', json(CASE 0 WHEN 0 THEN 'false' WHEN 1 THEN 'true' END), '$."links"."homepage"', 'pointfree.co/blog', '$."pastLinks"[0]', jsonb('{
-            "homepage" : "example.org",
-            "updatedAt" : "1970-01-01 00:00:00.000"
-          }'))
+          SET "author" = jsonb_set("profiles"."author", '$."name"', 'Blob, Esq.', '$."is_verified"', json(CASE 0 WHEN 0 THEN 'false' WHEN 1 THEN 'true' END), '$."links"."homepage"', 'pointfree.co/blog', '$."pastLinks"[0]', jsonb('{"homepage":"example.org","updatedAt":"1970-01-01 00:00:00.000"}'))
           RETURNING json("author")
           """
         } results: {
@@ -891,10 +881,7 @@ extension SnapshotTests {
       ) {
         """
         UPDATE "profiles"
-        SET "author" = jsonb_insert("profiles"."author", '$."nickname"', 'Blobby', '$."pastLinks"[#]', jsonb('{
-          "homepage" : "blob.example",
-          "updatedAt" : "1970-01-01 00:00:00.000"
-        }'))
+        SET "author" = jsonb_insert("profiles"."author", '$."nickname"', 'Blobby', '$."pastLinks"[#]', jsonb('{"homepage":"blob.example","updatedAt":"1970-01-01 00:00:00.000"}'))
         RETURNING json("author")
         """
       } results: {

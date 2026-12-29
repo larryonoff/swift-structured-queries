@@ -724,14 +724,8 @@ extension SnapshotTests {
         INSERT INTO "items"
         ("notes")
         VALUES
-        ('[
-          "Hello",
-          "World"
-        ]')
-        ON CONFLICT DO UPDATE SET "notes" = '[
-          "Goodnight",
-          "Moon"
-        ]'
+        ('["Hello","World"]')
+        ON CONFLICT DO UPDATE SET "notes" = '["Goodnight","Moon"]'
         """
       } results: {
         """
@@ -803,9 +797,7 @@ extension SnapshotTests {
         INSERT INTO "items"
         ("title", "quantity", "notes")
         VALUES
-        ('', 0, '[
-
-        ]')
+        ('', 0, '[]')
         """
       }
     }
@@ -963,9 +955,7 @@ extension SnapshotTests {
         INSERT INTO "itemWrappers"
         ("id", "title", "quantity", "notes")
         VALUES
-        (1, 'Blob', 123, '[
-          "To-do"
-        ]')
+        (1, 'Blob', 123, '["To-do"]')
         """
       }
       assertQuery(

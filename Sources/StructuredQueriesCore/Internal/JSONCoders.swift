@@ -14,8 +14,6 @@ package let jsonEncoder: JSONEncoder = {
     var container = encoder.singleValueContainer()
     try container.encode(date.iso8601String)
   }
-  #if DEBUG
-    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-  #endif
+  encoder.outputFormatting = [.sortedKeys]
   return encoder
 }()

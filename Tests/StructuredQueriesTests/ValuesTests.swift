@@ -417,10 +417,7 @@ extension SnapshotTests {
         """
         SELECT "column1" AS "score", json("column2") AS "tags"
         FROM (
-          VALUES (100, jsonb('[
-          "blob",
-          "jr"
-        ]'))
+          VALUES (100, jsonb('["blob","jr"]'))
         ) AS "taggedScores"
         """
       } results: {

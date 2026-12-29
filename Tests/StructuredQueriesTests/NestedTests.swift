@@ -576,10 +576,7 @@ extension SnapshotTests {
           Notes.list(["Blob", "Jr"])
         ) {
           """
-          SELECT '[
-            "Blob",
-            "Jr"
-          ]' AS "list"
+          SELECT '["Blob","Jr"]' AS "list"
           """
         } results: {
           """
@@ -597,10 +594,7 @@ extension SnapshotTests {
           Select(Notes.Columns.list(#bind(["Blob", "Jr"])))
         ) {
           """
-          SELECT '[
-            "Blob",
-            "Jr"
-          ]' AS "list"
+          SELECT '["Blob","Jr"]' AS "list"
           """
         } results: {
           """

@@ -161,10 +161,7 @@ extension SnapshotTests {
         Select($jsonCapitalize(#bind(["hello", "world"])))
       ) {
         """
-        SELECT "jsonCapitalize"('[
-          "hello",
-          "world"
-        ]')
+        SELECT "jsonCapitalize"('["hello","world"]')
         """
       } results: {
         """
@@ -189,12 +186,7 @@ extension SnapshotTests {
         Select($jsonDropFirst(#bind(["hello", "world", "goodnight", "moon"]), 2))
       ) {
         """
-        SELECT "jsonDropFirst"('[
-          "hello",
-          "world",
-          "goodnight",
-          "moon"
-        ]', 2)
+        SELECT "jsonDropFirst"('["hello","world","goodnight","moon"]', 2)
         """
       } results: {
         """
@@ -219,12 +211,7 @@ extension SnapshotTests {
         Select($jsonCount(#bind(["hello", "world", "goodnight", "moon"])))
       ) {
         """
-        SELECT "jsonCount"('[
-          "hello",
-          "world",
-          "goodnight",
-          "moon"
-        ]')
+        SELECT "jsonCount"('["hello","world","goodnight","moon"]')
         """
       } results: {
         """
